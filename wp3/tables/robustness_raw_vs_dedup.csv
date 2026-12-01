@@ -1,0 +1,12 @@
+comparison,estimate,raw_value,dedup_value,delta_dedup_minus_raw,unit,stability_tolerance,stable_within_tolerance
+alcohol vs quality,Pearson r,0.47616632400113573,0.4803428980019915,0.004176574000855748,correlation,0.02,True
+alcohol vs quality,Spearman rho,0.4785316874702435,0.4879646054459785,0.009432917975735033,correlation,0.02,True
+volatile acidity vs quality,Pearson r,-0.390557780264007,-0.39521368900984033,-0.004655908745833326,correlation,0.02,True
+volatile acidity vs quality,Spearman rho,-0.3806465104253755,-0.3874495381208037,-0.0068030276954281765,correlation,0.02,True
+sulphates vs quality,Pearson r,0.25139707906926134,0.24883513557788806,-0.0025619434913732864,correlation,0.02,True
+sulphates vs quality,Spearman rho,0.3770601991021219,0.3805814248370783,0.0035212257349563902,correlation,0.02,True
+citric acid vs quality,Pearson r,0.22637251431804134,0.2280574591992996,0.0016849448812582546,correlation,0.02,True
+citric acid vs quality,Spearman rho,0.2134809144221363,0.21942683761311943,0.005945923190983138,correlation,0.02,True
+threshold contrast,high-score rate above 11.5 %vol,0.44,0.4343891402714932,-0.0056108597285067785,proportion,0.02,True
+threshold contrast,high-score rate difference (pp),36.06819866567828,35.706049352281134,-0.36214931339714695,percentage points,2.0,True
+threshold contrast,overall high-score rate,0.1357098186366479,0.13539367181751288,-0.00031614681913502696,proportion,0.02,True
