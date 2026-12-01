@@ -1,0 +1,41 @@
+block,quantity,description,unit,estimate,ci_low,ci_high,n,method,note
+acidity,total_acidity,Total acidity,rho,0.071167,0.022431,0.121188,1599,"Spearman, BCa 95%",partial rho | alcohol = +0.123
+acidity,pH,pH,rho,-0.043672,-0.091998,0.006017,1599,"Spearman, BCa 95%",partial rho | alcohol = -0.137
+acidity,fixed_acidity,Fixed acidity,rho,0.114084,0.064776,0.163639,1599,"Spearman, BCa 95%",partial rho | alcohol = +0.156
+acidity,citric_acid,Citric acid,rho,0.213481,0.163892,0.260194,1599,"Spearman, BCa 95%",partial rho | alcohol = +0.186
+acidity,va_share,Volatile share,rho,-0.34267,-0.38769,-0.296345,1599,"Spearman, BCa 95%",partial rho | alcohol = -0.301
+acidity,volatile_acidity,Volatile acidity,rho,-0.380647,-0.422885,-0.335912,1599,"Spearman, BCa 95%",partial rho | alcohol = -0.308
+acidity,log10(fixed/volatile),Fixed-to-volatile ratio,rho,0.342689,0.296449,0.387729,1599,"Spearman, BCa 95%",composition index
+so2,free_sulfur_dioxide,free sulfur dioxide,rho,-0.056901,-0.107463,-0.006704,1599,"Spearman, BCa 95%",partial rho | alcohol = -0.029
+so2,total_sulfur_dioxide,total sulfur dioxide,rho,-0.196735,-0.245648,-0.148453,1599,"Spearman, BCa 95%",partial rho | alcohol = -0.099
+so2,bound_SO2,bound SO2,rho,-0.233358,-0.281405,-0.185824,1599,"Spearman, BCa 95%",partial rho | alcohol = -0.110
+so2,free_fraction,free fraction,rho,0.22634,0.17955,0.27229,1599,"Spearman, BCa 95%",partial rho | alcohol = +0.112
+so2,bound_fraction,bound fraction,rho,-0.22634,-0.27229,-0.17955,1599,"Spearman, BCa 95%",partial rho | alcohol = -0.112
+so2,molecular_SO2,molecular SO2,rho,-0.045977,-0.095395,0.005167,1599,"Spearman, BCa 95%",partial rho | alcohol = +0.028
+so2,total_sulfur_dioxide ~ alcohol,SO2 against alcohol,rho,-0.257806,-0.305558,-0.21121,1599,"Spearman, BCa 95%",substitution between alcohol and SO2
+so2,free_sulfur_dioxide ~ alcohol,SO2 against alcohol,rho,-0.081367,-0.130511,-0.031652,1599,"Spearman, BCa 95%",substitution between alcohol and SO2
+so2,bound_SO2 ~ alcohol,SO2 against alcohol,rho,-0.320553,-0.365422,-0.27463,1599,"Spearman, BCa 95%",substitution between alcohol and SO2
+tradeoff,alcohol,alcohol,rho,0.478532,0.438468,0.516326,1599,"Spearman, BCa 95%",
+tradeoff,residual_sugar,residual sugar,rho,0.032048,-0.019245,0.082011,1599,"Spearman, BCa 95%",
+tradeoff,density,density,rho,-0.177074,-0.223634,-0.128041,1599,"Spearman, BCa 95%",
+tradeoff,density_residual,density residual,rho,0.093451,0.045691,0.143564,1599,"Spearman, BCa 95%",
+tradeoff,fixed_acidity,fixed acidity,rho,0.114084,0.064776,0.163639,1599,"Spearman, BCa 95%",
+tradeoff,volatile_acidity,volatile acidity,rho,-0.380647,-0.422885,-0.335912,1599,"Spearman, BCa 95%",
+tradeoff,total_sulfur_dioxide,total sulfur dioxide,rho,-0.196735,-0.245648,-0.148453,1599,"Spearman, BCa 95%",
+tradeoff,alcohol__density,alcohol vs density,rho,-0.462445,-0.501288,-0.418944,1599,"Spearman, BCa 95%",pairwise coupling
+tradeoff,residual_sugar__density,residual_sugar vs density,rho,0.422266,0.381164,0.46168,1599,"Spearman, BCa 95%",pairwise coupling
+tradeoff,residual_sugar__alcohol,residual_sugar vs alcohol,rho,0.116548,0.064982,0.163736,1599,"Spearman, BCa 95%",pairwise coupling
+tradeoff,residual_sugar__fixed_acidity,residual_sugar vs fixed_acidity,rho,0.220701,0.171329,0.268395,1599,"Spearman, BCa 95%",pairwise coupling
+tradeoff,alcohol__total_sulfur_dioxide,alcohol vs total_sulfur_dioxide,rho,-0.257806,-0.305558,-0.21121,1599,"Spearman, BCa 95%",pairwise coupling
+tradeoff,density__fixed_acidity,density vs fixed_acidity,rho,0.623071,0.588049,0.654327,1599,"Spearman, BCa 95%",pairwise coupling
+tradeoff,alcohol__fixed_acidity,alcohol vs fixed_acidity,rho,-0.066576,-0.116606,-0.017778,1599,"Spearman, BCa 95%",pairwise coupling
+density,r2_composition,R2 of density ~ composition,fraction,0.753511,,,1599,OLS (descriptive),alcohol + sugar + fixed + volatile acidity
+density,coef_intercept,density per unit intercept,g/cm3 per unit,0.997879,,,1599,OLS (descriptive),
+density,coef_alcohol,density per unit alcohol,g/cm3 per unit,-0.0008,,,1599,OLS (descriptive),
+density,coef_residual_sugar,density per unit residual_sugar,g/cm3 per unit,0.000404,,,1599,OLS (descriptive),
+density,coef_fixed_acidity,density per unit fixed_acidity,g/cm3 per unit,0.000682,,,1599,OLS (descriptive),
+density,coef_volatile_acidity,density per unit volatile_acidity,g/cm3 per unit,0.000961,,,1599,OLS (descriptive),
+density,contribution_alcohol,alcohol share of the high-low density gap,g/cm3,-0.001273,,,1599,decomposition,mean shift +1.5916
+density,contribution_residual_sugar,residual_sugar share of the high-low density gap,g/cm3,6.7e-05,,,1599,decomposition,mean shift +0.1667
+density,contribution_fixed_acidity,fixed_acidity share of the high-low density gap,g/cm3,0.00048,,,1599,decomposition,mean shift +0.7048
+density,contribution_volatile_acidity,volatile_acidity share of the high-low density gap,g/cm3,-0.000177,,,1599,decomposition,mean shift -0.1840

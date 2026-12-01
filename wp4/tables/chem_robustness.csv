@@ -1,0 +1,9 @@
+pair,rho_raw_n1599,rho_dedup_n1359,delta,abs_delta,stable
+alcohol ~ quality,0.478532,0.487965,0.009433,0.009433,True
+volatile_acidity ~ quality,-0.380647,-0.38745,-0.006803,0.006803,True
+total_acidity ~ quality,0.071167,0.066801,-0.004366,0.004366,True
+bound_SO2 ~ quality,-0.233358,-0.231054,0.002304,0.002304,True
+free_fraction ~ quality,0.22634,0.223829,-0.00251,0.00251,True
+molecular_SO2 ~ quality,-0.045977,-0.049377,-0.003401,0.003401,True
+residual_sugar ~ quality,0.032048,0.025749,-0.006299,0.006299,True
+density ~ quality,-0.177074,-0.184302,-0.007228,0.007228,True
