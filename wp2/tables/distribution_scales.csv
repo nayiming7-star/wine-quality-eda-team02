@@ -1,0 +1,12 @@
+feature,n,skewness,scale,minimum,maximum,rationale
+fixed_acidity,1359,0.9410413664561452,linear,4.6,15.9,Original units retained for interpretable shape; no observations removed.
+volatile_acidity,1359,0.7292789463991858,linear,0.12,1.58,Original units retained for interpretable shape; no observations removed.
+citric_acid,1359,0.31272554238899053,linear,0.0,1.0,Original units retained for interpretable shape; no observations removed.
+residual_sugar,1359,4.548153403940448,log10,0.9,15.5,"Positive, right-skewed variable; log10 spacing reveals central mass while keeping the tail."
+chlorides,1359,5.502487294623722,log10,0.012,0.611,"Positive, right-skewed variable; log10 spacing reveals central mass while keeping the tail."
+free_sulfur_dioxide,1359,1.2265794991760643,log10,1.0,72.0,"Positive, right-skewed variable; log10 spacing reveals central mass while keeping the tail."
+total_sulfur_dioxide,1359,1.5403680777213935,log10,6.0,289.0,"Positive, right-skewed variable; log10 spacing reveals central mass while keeping the tail."
+density,1359,0.044777855731161074,linear,0.99007,1.00369,Original units retained for interpretable shape; no observations removed.
+ph,1359,0.2320322752014824,linear,2.74,4.01,Original units retained for interpretable shape; no observations removed.
+sulphates,1359,2.4065046145674205,linear,0.33,2.0,Original units retained for interpretable shape; no observations removed.
+alcohol,1359,0.8598411692032929,linear,8.4,14.9,Original units retained for interpretable shape; no observations removed.
