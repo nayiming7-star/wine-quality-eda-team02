@@ -1,0 +1,60 @@
+import fs from 'node:fs/promises';
+import { Presentation, PresentationFile } from 'file:///C:/Program%20Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1203-760-0_26.1203.760.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs';
+
+const outDir = 'presentation';
+await fs.mkdir(outDir, {recursive:true});
+const p = Presentation.create({slideSize:{width:1280,height:720}});
+const C = {navy:'#17324D', teal:'#2A6F7B', wine:'#8E3B4C', gold:'#C3974B', ink:'#17212B', muted:'#607080', pale:'#F5F7F8', white:'#FFFFFF', line:'#D7E0E5'};
+const page = {left:68, top:52, width:1144, height:610};
+function box(slide, text, left, top, width, height, style={}) { const s=slide.shapes.add({geometry:'textbox',position:{left,top,width,height},fill:'none',line:{style:'solid',fill:'none',width:0}}); s.text=text; s.text.style={fontSize:style.fontSize||'18pt',color:style.color||C.ink,bold:style.bold||false,fontFamily:style.fontFamily||'Aptos'}; return s; }
+function title(slide, text, subtitle='') { box(slide,text,68,34,1144,62,{fontSize:'27pt',color:C.navy,bold:true}); if(subtitle) box(slide,subtitle,70,101,1100,28,{fontSize:'12pt',color:C.muted}); }
+function footer(slide, n, source='Team 02 | UCI Wine Quality dataset') { box(slide,source,68,685,980,16,{fontSize:'8pt',color:C.muted}); box(slide,String(n),1180,682,30,18,{fontSize:'9pt',color:C.muted}); }
+function rect(slide,left,top,width,height,fill,radius=0){return slide.shapes.add({geometry:radius?'roundRect':'rect',position:{left,top,width,height},fill,line:{style:'solid',fill:'none',width:0}})}
+async function img(slide,path,left,top,width,height){const b=await fs.readFile(path); const ab=b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength); slide.images.add({blob:ab,contentType:'image/png',fit:'contain',position:{left,top,width,height},alt:path});}
+function card(slide,head,body,left,top,width,accent=C.teal){rect(slide,left,top,width,150,C.white,12); rect(slide,left,top,7,150,accent,0); box(slide,head,left+22,top+20,width-40,30,{fontSize:'14pt',color:C.navy,bold:true}); box(slide,body,left+22,top+62,width-40,72,{fontSize:'13pt',color:C.ink});}
+
+// 1 cover
+{const s=p.slides.add(); s.background.fill=C.navy; box(s,'Wine quality through exploratory data analysis',78,130,850,130,{fontSize:'34pt',color:C.white,bold:true}); box(s,'AI1003 | Team 02 | Final presentation',82,285,600,36,{fontSize:'14pt',color:'#D7E7EC'}); box(s,'From cleaning decisions to chemical patterns',82,335,650,34,{fontSize:'14pt',color:'#B8CBD4'}); rect(s,82,430,420,6,C.gold); box(s,'10 December 2026',82,455,300,24,{fontSize:'12pt',color:'#D7E7EC'}); box(s,'All findings are descriptive associations',82,545,530,28,{fontSize:'13pt',color:'#D7E7EC'});}
+// 2 question / workflow
+{const s=p.slides.add(); s.background.fill=C.pale; title(s,'One dataset, four analytical questions','We use exploratory analysis to describe structure and associations in red wine quality');
+card(s,'WP1 · Clean','Audit duplicates, retain documented records, freeze the analysis file',70,155,255,C.teal);
+card(s,'WP2 · Tiers','Describe score concentration and compare low, medium and high tiers',355,155,255,C.gold);
+card(s,'WP3 · Associations','Quantify chemical relationships with quality and a fixed alcohol comparison',640,155,255,C.wine);
+card(s,'WP4 · Chemistry','Separate acidity, SO₂ composition and density trade-offs',925,155,255,C.navy);
+box(s,'Primary scope: red wine | 1,359 deduplicated records | 11 physicochemical variables',95,430,1080,38,{fontSize:'14pt',color:C.navy,bold:true}); box(s,'White wine is retained as a descriptive reference only.',95,480,900,30,{fontSize:'14pt',color:C.muted}); footer(s,2);}
+//3 data and cleaning
+{const s=p.slides.add(); s.background.fill=C.white; title(s,'Cleaning defines the evidence base','Exact duplicate records change the red-wine sample from 1,599 to 1,359');
+box(s,'Raw red wine',100,180,250,30,{fontSize:'14pt',color:C.navy,bold:true}); box(s,'1,599 rows',100,225,250,52,{fontSize:'30pt',color:C.wine,bold:true}); box(s,'12 source columns',100,285,250,30,{fontSize:'14pt',color:C.muted});
+box(s,'Duplicate audit',470,180,250,30,{fontSize:'14pt',color:C.navy,bold:true}); box(s,'240 exact duplicate rows',470,225,330,52,{fontSize:'25pt',color:C.gold,bold:true}); box(s,'Detected across all assay columns',470,285,330,30,{fontSize:'14pt',color:C.muted});
+box(s,'Analysis file',860,180,250,30,{fontSize:'14pt',color:C.navy,bold:true}); box(s,'1,359 unique red wines',860,225,350,52,{fontSize:'25pt',color:C.teal,bold:true}); box(s,'No missing analysis fields',860,285,300,30,{fontSize:'14pt',color:C.muted});
+rect(s,100,370,1010,2,C.line); box(s,'Team decision',100,410,220,30,{fontSize:'14pt',color:C.navy,bold:true}); box(s,'Use the deduplicated red-wine file for WP2 and WP3. WP4 currently reports its chemistry analysis on raw 1,599-row data and provides a deduplicated robustness check.',100,455,1010,80,{fontSize:'14pt',color:C.ink}); footer(s,3,'WP1 cleaning package | WP3 reproducibility package | WP4 handoff');}
+//4 distribution
+{const s=p.slides.add(); s.background.fill=C.white; title(s,'Quality scores concentrate around 5 and 6','The tier design keeps the sparse upper tail visible'); await img(s,'presentation/assets/wp2_scores.png',75,145,720,440); card(s,'Score concentration','Scores 5 and 6 account for 81.82% of the red-wine sample',835,180,330,C.wine); card(s,'Sparse top score','Only 17 wines score 8, so high-score summaries need uncertainty and sample counts',835,355,330,C.gold); footer(s,4,'WP2 analysis package');}
+//5 WP2 effects
+{const s=p.slides.add(); s.background.fill=C.pale; title(s,'Higher-quality wines differ most in alcohol and volatile acidity','Tier contrasts are descriptive and use original measurement units'); await img(s,'presentation/assets/wp2_effects.png',80,150,690,455); card(s,'Alcohol','Low minus high Cohen’s d = −1.960, 95% BCa CI [−2.218, −1.694]',820,170,350,C.teal); card(s,'Volatile acidity','Low minus high Cohen’s d = +1.066, 95% BCa CI [+0.906, +1.215]',820,350,350,C.wine); footer(s,5,'WP2 analysis package | 33 contrasts, Holm correction');}
+//6 WP3 corr
+{const s=p.slides.add(); s.background.fill=C.white; title(s,'Alcohol and volatile acidity show the strongest quality associations','Spearman correlations remain descriptive associations'); await img(s,'presentation/assets/wp3_corr.png',80,145,650,465); card(s,'Alcohol','Spearman ρ = +0.488',800,170,330,C.teal); card(s,'Volatile acidity','Spearman ρ = −0.387',800,340,330,C.wine); box(s,'Sulphates: ρ = +0.381 | partial Spearman controlling for alcohol = +0.327',800,530,360,60,{fontSize:'13pt',color:C.muted}); footer(s,6,'WP3 reproducibility package | deduplicated red wine');}
+//7 threshold
+{const s=p.slides.add(); s.background.fill=C.pale; title(s,'A fixed 11.5% alcohol split separates observed high-score rates','The threshold is a communication contrast, not a fitted breakpoint'); await img(s,'presentation/assets/wp3_threshold.png',80,140,690,450); card(s,'At or below 11.5% vol','88 / 1,138 high-score wines = 7.7%',820,170,350,C.navy); card(s,'Above 11.5% vol','96 / 221 high-score wines = 43.4%',820,350,350,C.wine); box(s,'Difference = 35.7 percentage points | 95% bootstrap CI 29.1–42.5 pp',820,545,360,54,{fontSize:'13pt',color:C.ink,bold:true}); footer(s,7,'WP3 reproducibility package');}
+//8 acidity
+{const s=p.slides.add(); s.background.fill=C.white; title(s,'Quality varies with acid composition more than total acidity','WP4 separates the components instead of relying on one acidity index'); await img(s,'presentation/assets/wp4_acidity.png',80,150,700,450); card(s,'Volatile acidity','ρ = −0.381 with quality',830,175,330,C.wine); card(s,'Citric acid','ρ = +0.213 with quality',830,350,330,C.teal); box(s,'Total acidity: ρ = +0.071. The composition carries more information than the sum.',830,540,350,62,{fontSize:'13pt',color:C.muted}); footer(s,8,'WP4 chemistry package | raw red-wine analysis');}
+//9 SO2
+{const s=p.slides.add(); s.background.fill=C.pale; title(s,'The SO₂ signal sits in the bound pool, while molecular SO₂ is nearly flat','Derived chemistry helps distinguish preservation records from active dose'); await img(s,'presentation/assets/wp4_so2.png',80,150,700,450); card(s,'Bound SO₂','Quality association ρ = −0.233',830,175,330,C.wine); card(s,'Molecular SO₂','Quality association ρ = −0.046, CI crosses zero',830,350,330,C.teal); box(s,'Total SO₂ = free SO₂ + bound SO₂ exactly for every record.',830,540,350,62,{fontSize:'13pt',color:C.muted}); footer(s,9,'WP4 chemistry package | correct pH-based molecular SO₂ formula');}
+//10 tradeoff
+{const s=p.slides.add(); s.background.fill=C.white; title(s,'Higher alcohol coincides with lower density, while sugar raises density','The density pattern is a composition trade-off, not a quality model'); await img(s,'presentation/assets/wp4_tradeoff.png',80,150,700,450); card(s,'Alcohol and density','Spearman ρ = −0.462',830,175,330,C.teal); card(s,'Sugar and density','Spearman ρ = +0.422',830,350,330,C.gold); box(s,'Residual sugar has little direct association with quality: ρ = +0.032.',830,540,350,62,{fontSize:'13pt',color:C.muted}); footer(s,10,'WP4 chemistry package');}
+//11 conclusion
+{const s=p.slides.add(); s.background.fill=C.navy; title(s,'What the team can defend','Three findings connect the work packages into one EDA story');
+box(s,'1',100,160,60,60,{fontSize:'34pt',color:C.gold,bold:true}); box(s,'Quality scores are concentrated in the middle, so tier comparisons need sparse-tail context.',180,165,900,48,{fontSize:'14pt',color:C.white});
+box(s,'2',100,285,60,60,{fontSize:'34pt',color:C.gold,bold:true}); box(s,'Alcohol rises and volatile acidity falls with higher observed quality across multiple analyses.',180,290,900,48,{fontSize:'14pt',color:C.white});
+box(s,'3',100,410,60,60,{fontSize:'34pt',color:C.gold,bold:true}); box(s,'Chemistry patterns are compositional: bound SO₂ and density reflect how measurements combine.',180,415,930,48,{fontSize:'14pt',color:C.white});
+box(s,'All claims describe this observational sample. They do not establish causation or prediction.',100,580,950,30,{fontSize:'14pt',color:'#D7E7EC'}); footer(s,11,'Team 02 synthesis');}
+//12 demo
+{const s=p.slides.add(); s.background.fill=C.pale; title(s,'Two-minute reproducibility demo','Run one clean entry point, show one result, then explain the interpretation boundary');
+box(s,'1',95,150,50,50,{fontSize:'30pt',color:C.wine,bold:true}); box(s,'Install the pinned dependencies once',165,155,500,32,{fontSize:'14pt',color:C.navy,bold:true}); box(s,'python -m pip install -r wp2/requirements.txt',165,200,700,32,{fontSize:'14pt',color:C.ink});
+box(s,'2',95,285,50,50,{fontSize:'30pt',color:C.wine,bold:true}); box(s,'Run the WP2 analysis and tests',165,290,500,32,{fontSize:'14pt',color:C.navy,bold:true}); box(s,'python wp2/wp2_analysis.py\npython -m unittest discover -s wp2 -p "test_analysis.py" -v',165,335,750,70,{fontSize:'14pt',color:C.ink});
+box(s,'3',95,450,50,50,{fontSize:'30pt',color:C.wine,bold:true}); box(s,'Show the generated figure and one saved table',165,455,650,32,{fontSize:'14pt',color:C.navy,bold:true}); box(s,'figures/fig4_red_cohens_d_ci.png\ntables/red_pairwise_effects.csv',165,500,600,55,{fontSize:'14pt',color:C.ink});
+box(s,'Demo sentence',845,170,280,30,{fontSize:'14pt',color:C.wine,bold:true}); box(s,'“The script reproduces the tier comparison and stores the exact statistics used in the slides. The result is an association in this sample, not a prediction.”',845,220,315,180,{fontSize:'14pt',color:C.ink}); box(s,'Keep the demo to one command path and one result. Do not live-edit code during the presentation.',845,455,315,90,{fontSize:'14pt',color:C.muted}); footer(s,12,'See presentation/DEMO.md and repository README');}
+
+const pptx = await PresentationFile.exportPptx(p); await pptx.save(`${outDir}/team02_final_presentation.pptx`);
+const montage = await p.export({format:'webp',montage:true}); await fs.writeFile(`${outDir}/team02_final_presentation_montage.webp`, new Uint8Array(await montage.arrayBuffer()));
+console.log('saved');
