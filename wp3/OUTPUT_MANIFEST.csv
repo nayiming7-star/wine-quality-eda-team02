@@ -1,0 +1,17 @@
+path,purpose,kind,rows,width_px,height_px,sha256,verification
+../wp1/winequality-red.csv,Official UCI red-wine source data,data,1599,,,4a402cf041b025d4566d954c3b9ba8635a3a8a01e039005d97d6a710278cf05e,SHA-256; 12 columns; 1599 raw rows
+tables/alcohol_deciles.csv,Alcohol decile means and bootstrap intervals,table,10,,,236c68c61a9ee80b1d261a741e58d1da815fc1a0476251a76c05af12e689b113,SHA-256; 10 columns; 10 data rows
+tables/corr_pearson_dedup.csv,Pearson correlation matrix after exact de-duplication,table,12,,,794a352381171ea9516cf01728dada9b3eddbf19984ca16e956e65143c558e2f,SHA-256; 13 columns; 12 data rows
+tables/corr_quality_dedup.csv,Feature-quality correlations and Holm-adjusted permutation tests,table,11,,,76645672e349033071e2c7fe5f61594e880ccc2f6af7cb800e3fa469cdfbf30b,SHA-256; 13 columns; 11 data rows
+tables/corr_quality_raw.csv,Raw-data sensitivity correlations and Holm-adjusted tests,table,11,,,aaa2a452502b14838f09ce949e2b769a217a7e3505bfdd704ccaa2efde899913,SHA-256; 13 columns; 11 data rows
+tables/corr_spearman_dedup.csv,Spearman correlation matrix after exact de-duplication,table,12,,,a0622a1bb6b49c9ab6f27045daf30510dc8cf8992bf808b81163c00cce7acf1d,SHA-256; 13 columns; 12 data rows
+tables/corr_top_method_differences.csv,Largest Pearson-Spearman method differences,table,3,,,553f897470d9b42bf3ee11c85223f085c246126edb7084e64be53422a8f70ad0,SHA-256; 6 columns; 3 data rows
+tables/partial_corr_control_alcohol.csv,Partial correlations controlling for alcohol,table,10,,,7f45e6c4e29758a28557fcefdf95d81673b3caaf4f6f02dd996d929f52b43518,SHA-256; 13 columns; 10 data rows
+tables/pca_explained_variance.csv,Descriptive PCA explained variance,table,5,,,9457dedb74c3d8f350a1ec6712418657625a2be4e2f60ae11b07e349a76b5f59,SHA-256; 3 columns; 5 data rows
+tables/robustness_raw_vs_dedup.csv,Raw versus de-duplicated sensitivity comparison,table,11,,,be5e7af6bec5aaab8d9a2109fcb4212c0869fd0fdd77e06677ddf3cd47729447,SHA-256; 8 columns; 11 data rows
+tables/threshold_tests.csv,Fixed 11.5 percent alcohol threshold comparison,table,2,,,3a0061a90ebfbafa9015275a683ae40068a4f0313b55db4466ed065e6564e2af,SHA-256; 20 columns; 2 data rows
+tables/vif.csv,Variance inflation factors for chemical predictors,table,11,,,5b15274f565f41477a67741639b310e52e78072db121d42ee09aaba4277b472b,SHA-256; 5 columns; 11 data rows
+figures/fig_corr_heatmap.png,Combined Pearson and Spearman correlation heatmap,figure,,2426,1485,90f13c96cd2007e05809e7a3e4e580ba3b08f628b75414dcd633ed9458ae25bb,SHA-256; PNG IHDR; 2426 x 1485
+figures/fig_pca_biplot.png,Descriptive PCA biplot by quality tier,figure,,1946,1196,7b899741687c53f4badb47993acb773e9d2339ba749470344852ff9f8383ab47,SHA-256; PNG IHDR; 1946 x 1196
+figures/fig_threshold.png,"Alcohol deciles, LOWESS and threshold contrast",figure,,2229,1186,ed60bd74c456fbb8273c116b3312132c76357e299647357dddbab7e8ee05d53f,SHA-256; PNG IHDR; 2229 x 1186
+key_results.json,Machine-readable headline results,json,,,,3e5cf0e30e3c5fe2eb993a68dcca4b96423c881264a77570fddaab55fd91be9f,SHA-256; valid JSON; headline values tested

@@ -1,0 +1,7 @@
+term,coefficient
+intercept,0.99787927
+alcohol,-0.00079991
+residual_sugar,0.00040417
+fixed_acidity,0.00068171
+volatile_acidity,0.00096084
+r2,0.75351085

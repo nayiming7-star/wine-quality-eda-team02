@@ -1,0 +1,35 @@
+{
+  "n_red": 1359,
+  "scores": {
+    "3": 10,
+    "4": 53,
+    "5": 577,
+    "6": 535,
+    "7": 167,
+    "8": 17
+  },
+  "tier_counts": [
+    640,
+    535,
+    184
+  ],
+  "score_entropy_bits": 1.7396236398380749,
+  "score_entropy_normalized_observed": 0.6729782886029304,
+  "tier_entropy_bits": 1.431666202039095,
+  "score_8_n": 17,
+  "score_8_percent": 1.2509197939661516,
+  "score_5_6_percent": 81.82487122884474,
+  "n_white": 3961,
+  "n_input": 5320,
+  "missing_analysis_fields": 0,
+  "duplicate_rows": 0,
+  "bootstrap_reps": 10000,
+  "dpi": 300,
+  "red_holm_significant": 25,
+  "input_sha256": "e0270e1aadd4bf3bcca8f9045daf20f7581f1d4f8e15f40275b4b5586ec8d568",
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2"
+}

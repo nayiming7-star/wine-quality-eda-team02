@@ -1,0 +1,67 @@
+{
+  "source_sha256": {
+    "winequality-red.csv": "4a402cf041b025d4566d954c3b9ba8635a3a8a01e039005d97d6a710278cf05e",
+    "winequality-white.csv": "76c3f809815c17c07212622f776311faeb31e87610d52c26d87d6e361b169836"
+  },
+  "audit": [
+    {
+      "wine_type": "red",
+      "n_raw": 1599,
+      "n_exact_duplicates_removed": 240,
+      "n_duplicate_groups": 220,
+      "n_cleaned": 1359,
+      "n_missing_cells": 0,
+      "duplicate_key": [
+        "fixed_acidity",
+        "volatile_acidity",
+        "citric_acid",
+        "residual_sugar",
+        "chlorides",
+        "free_sulfur_dioxide",
+        "total_sulfur_dioxide",
+        "density",
+        "ph",
+        "sulphates",
+        "alcohol"
+      ],
+      "kept_duplicate": "first record in source order",
+      "outliers": "retained; no trimming or imputation",
+      "molecular_SO2_formula": "free_sulfur_dioxide / (1 + 10 ** (ph - 1.81))",
+      "quality_tiers": {
+        "low": "quality <= 5",
+        "medium": "quality == 6",
+        "high": "quality >= 7"
+      }
+    },
+    {
+      "wine_type": "white",
+      "n_raw": 4898,
+      "n_exact_duplicates_removed": 937,
+      "n_duplicate_groups": 772,
+      "n_cleaned": 3961,
+      "n_missing_cells": 0,
+      "duplicate_key": [
+        "fixed_acidity",
+        "volatile_acidity",
+        "citric_acid",
+        "residual_sugar",
+        "chlorides",
+        "free_sulfur_dioxide",
+        "total_sulfur_dioxide",
+        "density",
+        "ph",
+        "sulphates",
+        "alcohol"
+      ],
+      "kept_duplicate": "first record in source order",
+      "outliers": "retained; no trimming or imputation",
+      "molecular_SO2_formula": "free_sulfur_dioxide / (1 + 10 ** (ph - 1.81))",
+      "quality_tiers": {
+        "low": "quality <= 5",
+        "medium": "quality == 6",
+        "high": "quality >= 7"
+      }
+    }
+  ],
+  "output_rows": 5320
+}

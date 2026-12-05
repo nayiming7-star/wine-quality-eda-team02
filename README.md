@@ -10,7 +10,7 @@ The integrated 12-slide presentation is in [`presentation/team02_final_presentat
 
 | Path | Contents |
 |---|---|
-| `wp1/` | Cleaning materials, cleaned dataset and authorship/AI-use declaration |
+| `wp1/` | Full UCI cleaning pipeline, source files, audit output, cleaned dataset, tests and authorship/AI-use declaration |
 | `wp2/` | Red-wine score tiers, distributions, effects, report, figures and reproducibility tests |
 | `wp3/` | Correlation and fixed 11.5% alcohol comparison, raw UCI red wine data and verification workflow |
 | `wp4/` | Acidity, SO₂ and density analyses, report materials, figures and verification workflow |
@@ -24,7 +24,7 @@ Each work package preserves its own inputs and commands. Read the package README
 - WP4's primary report uses 1,599 raw red wines and includes a deduplicated robustness check.
 - WP2 presents white wines as a separate descriptive reference. No red–white hypothesis tests are pooled into its primary analysis.
 - The supplied cleaned file contains 5,320 records across red and white wines. The origin of its `outlier_count` metadata is not fully documented.
-- The submitted WP1 Python file demonstrates duplicate handling on four built-in rows. It does not regenerate the full cleaned CSV, so the complete cleaning pipeline is not yet independently reproducible from that script.
+- The original WP1 demonstration file covers four built-in rows. The new `wp1/clean_wine.py` runs the full UCI cleaning workflow and reproduces the 5,320-row analysis file on the 13 source columns. It also creates eight documented derived fields. The old `outlier_count` field has no documented generation rule, so the pipeline does not recreate or use it.
 
 Always state the work package and sample size when presenting a statistic. WP2/WP3 and WP4 use different sample scopes.
 
@@ -34,14 +34,24 @@ Run commands from the repository root. Python 3.12 is the shared recommended env
 
 ### WP1
 
-See `wp1/README.md`. The included script is a small demonstration. It is not a command to regenerate `wp1/cleaned_wine.csv`.
+From the repository root:
+
+```powershell
+python -m pip install pandas numpy
+python wp1/clean_wine.py --raw-dir wp1 --output-dir wp1/processed
+python -m unittest discover -s wp1 -p "test_clean_wine.py" -v
+```
+
+The pipeline deduplicates on the 11 physicochemical measurements, keeps the first source record, retains outliers, and records an audit. The committed red and white UCI files allow the workflow to run without an additional download.
 
 ### WP2
 
 ```powershell
-python -m pip install -r wp2/requirements.txt
-python wp2/wp2_analysis.py
-python -m unittest discover -s wp2 -p "test_analysis.py" -v
+Push-Location wp2
+python -m pip install -r requirements.txt
+python wp2_analysis.py
+python -m unittest test_analysis.py -v
+Pop-Location
 ```
 
 On Windows, `wp2/run_analysis_windows.bat` creates a local virtual environment, installs dependencies, runs the analysis and runs its checks.
@@ -49,21 +59,25 @@ On Windows, `wp2/run_analysis_windows.bat` creates a local virtual environment, 
 ### WP3
 
 ```powershell
-python -m pip install -r wp3/requirements.txt
-python wp3/run_wp3.py --data wp3/data/raw/winequality-red.csv --output wp3/outputs
-python -m unittest discover -s wp3/tests -v
-python wp3/verify_submitted_results.py
+Push-Location wp3
+python -m pip install -r requirements.txt
+python run_wp3.py --data ../wp1/winequality-red.csv --output outputs
+python -m unittest discover -s tests -v
+python verify_submitted_results.py
+Pop-Location
 ```
 
 ### WP4
 
 ```powershell
-python -m pip install -r wp4/requirements.txt
-python wp4/verify_handover.py
-python -m pytest wp4/tests -q
+Push-Location wp4
+python -m pip install -r requirements.txt
+python verify_handover.py
+python -m pytest tests -q
+Pop-Location
 ```
 
-WP4's `src/clean.py` is currently a stand-in for the missing official full WP1 cleaning pipeline. Do not describe it as a finalized integration.
+WP4's `src/clean.py` remains a work-package stand-in. The new official team entry point is `wp1/clean_wine.py`.
 
 ## Two-minute demo
 
@@ -71,11 +85,11 @@ Follow [`presentation/DEMO.md`](presentation/DEMO.md). The recommended live path
 
 ## Team roles and contributions
 
-The package materials identify contributors for WP1–WP4. The team should confirm each member's final presentation role and enter the required contribution percentages, totaling 100%, in the final course report. This repository does not infer or assign contribution percentages.
+The approved project proposal assigns 20% to each of five members: Jing Chenzhe (景琛哲, WP1), Cai Yongkai (蔡永开, WP2), Jingrui Luo (罗景瑞, WP3), Wang Zunyi (王樽镒, WP4), and Yi-Ming Na (那益铭, WP5/team leader). The final report records this planned 100% split. Confirm it against actual work before submission and update it if responsibilities changed.
 
 ## AI-use declaration
 
-AI tools assisted with the repository setup and with parts of the WP2, WP3 and WP4 code, tests, plots, report text and presentation materials, as described in each work package's own declaration. WP1's author states that the duplicate rule and sample script were written by the author, while AI assisted with Excel input/output. The full WP1 production cleaning workflow is not included. Team members must review these statements and update them to reflect their actual work before submission.
+AI tools assisted with repository setup and parts of the WP1 production pipeline, WP2–WP4 code, tests, plots, report text and presentation materials, as described in the package declarations. WP1's author states that the duplicate rule and sample script were written by the author, while AI assisted with Excel input/output. The new end-to-end cleaning code and tests were drafted with Codex from the team's supplied rules and official UCI data. Team members must review these statements and update them to reflect their actual work before submission.
 
 ## Sources
 
@@ -83,8 +97,8 @@ Wine Quality dataset, UCI Machine Learning Repository, dataset ID 186: <https://
 
 ## Course deliverables
 
-- Presentation: 10 December 2026, 10-minute English presentation, 2-minute code demo and 3-minute Q&A.
-- Code archive: 14 December 2026 at 23:59.
-- Final report: 15 December 2026 at 23:59.
+- Presentation: 10 December 2026, 10-minute English presentation, 2-minute code demo and 3-minute Q&A. The plan gives each of five members about two minutes to present their work package.
+- Code archive: 14 December 2026 at 23:59. Include code, generated outputs, tests and reproduction instructions. Exclude original UCI raw CSV files from the course archive as stated in the course materials.
+- Final report: 15 December 2026 at 23:59. Use the required course template and verify figures, references, contribution shares and AI-use disclosure.
 
-The final report must include the required contribution percentages and AI-use disclosure. Exclude original raw data from the final course archive if required by the course instructions, even though a raw source file is retained in the WP3 GitHub reproducibility package.
+The integrated draft is in `reports/`. Its planned 20% shares follow the approved proposal and need a final check against actual contributions. The current report is not confirmed to match the required course template. Original source files remain in the private GitHub repository for reproducibility and should be omitted from the course code archive.

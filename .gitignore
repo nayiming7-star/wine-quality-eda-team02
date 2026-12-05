@@ -9,5 +9,7 @@ __pycache__/
 !/data/raw/.gitkeep
 /data/processed/*
 !/data/processed/.gitkeep
+wp1/processed/
+/reports/rendered_review/
 *.zip
 ~$*

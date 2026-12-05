@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+.mplcache/
+
+# Data: never ship the original dataset (course rule); keep the raw file local
+data/raw/*.csv
+data/processed/*.csv
+
+# Intermediates
+*.tmp
+~$*.docx
+~$*.pptx

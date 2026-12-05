@@ -1,0 +1,22 @@
+# Central configuration: paths are relative to the repository root, parameters
+# are never hard-coded in the analysis modules.
+paths:
+  raw: ../wp1/winequality-red.csv
+  figures: figures
+  slide_figures: figures/slides
+  tables: tables
+  metrics: reports/metrics.json
+
+params:
+  seed: 42
+  n_boot: 10000
+  alpha: 0.05
+  pka_so2: 1.81
+  # tier definition agreed with WP2: low <= 5, mid = 6, high >= 7
+  tier_bins: [0, 5, 6, 10]
+  tier_labels: [low, mid, high]
+  # density decomposition terms: the composition of the liquid
+  density_terms: [alcohol, residual_sugar, fixed_acidity, volatile_acidity]
+  # molecular SO2 dose usually quoted as the antimicrobial target
+  molecular_target: 0.8
+  high_alcohol_cut: 11.5
