@@ -1,35 +1,26 @@
-# Two-minute code demo
+# Two-minute live code demo
 
-## Before the presentation
-
-Use Python 3.12 and open a terminal in the `wp2` directory. Install the WP2 dependencies once:
-
-```powershell
-python -m pip install -r requirements.txt
-```
-
-The WP2 script reads `cleaned_wine.csv`, writes outputs under `figures/` and `tables/`, and runs independently of the other work packages. Run it before the presentation so the live demo only needs the test command and a quick inspection of one output.
-
-## Live demo timeline
-
-| Time | Action | What to say |
-|---|---|---|
-| 0:00–0:20 | Show the repository and `wp2/README.md`. | “Each work package has its own reproducible workflow. I will show the tier analysis.” |
-| 0:20–0:45 | Run `python -m unittest test_analysis.py -v`. | “These checks verify sample counts, tier counts, effect calculations, Holm adjustment, entropy and figure resolution.” |
-| 0:45–1:15 | Open `figures/fig4_red_cohens_d_ci.png`. | “This figure compares low and high red-wine quality tiers. Alcohol has the largest standardized difference in this comparison.” |
-| 1:15–1:40 | Open `tables/red_pairwise_effects.csv` and point to the alcohol row. | “The table stores the effect size and its 95% BCa interval, as well as the corrected p-value.” |
-| 1:40–2:00 | State the interpretation boundary. | “These are descriptive associations in this sample. They do not show that a chemical measurement causes a higher score.” |
-
-## If you need to rerun the analysis live
+Presenter: 那益铭. Run from the repository root with Python 3.12. Install the
+dependencies before class and run both commands once on the demo laptop.
 
 ```powershell
-python wp2_analysis.py
+python -m pip install -r wp2/requirements.txt
+python -m presentation.demo
 ```
 
-This regenerates report files, figures and tables. It may take longer than the prepared test-and-inspection flow, so use it only if the environment has already been checked before presenting.
+For the live demo, have [the demo entry point](demo.py), the
+[WP2 calculation](../wp2/wp2_analysis.py), a terminal, and
+[the effect-size figure](../wp2/figures/fig4_red_cohens_d_ci.png) open.
 
-## Scope note
+| Time | Action | English speaking cue |
+| --- | --- | --- |
+| 0:00–0:25 | Show `demo.py` in the editor and point to the call to `mean_and_d`. | “I load the deduplicated red wines and compare alcohol between the low and high quality tiers.” |
+| 0:25–0:55 | Run `python -m presentation.demo`. | “The code recomputes Cohen’s d from the CSV and checks it against the saved table. We get minus 1.960, using low minus high.” |
+| 0:55–1:35 | Switch to the effect-size figure and point to the alcohol marker. | “The saved 95 percent BCa interval is minus 2.218 to minus 1.694. It was computed in advance with ten thousand resamples.” |
+| 1:35–2:00 | Explain the result and hand over to Q&A. | “The higher-score tier had higher alcohol in this sample. This comparison describes an association.” |
 
-WP2 and WP3 use 1,359 deduplicated red wines. WP4 currently documents a raw 1,599-row primary analysis with a deduplicated robustness check. State the sample size for each work package and do not combine their figures as though they came from the same analysis file.
-
-WP1 includes a four-row demonstration script and a cleaned data file, but the submitted script does not reproduce the full cleaning output. Do not present it as an end-to-end cleaning pipeline.
+Expected output includes `1,359` red wines, `640` low-tier wines, `184`
+high-tier wines, and `PASS`. Keep the figure and
+[result table](../wp2/tables/red_pairwise_effects.csv) available locally.
+The demo uses the included cleaned CSV and works offline after setup. The full
+WP2 workflow and tests are documented in the [WP2 README](../wp2/README.md).

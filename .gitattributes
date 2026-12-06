@@ -1,0 +1,5 @@
+# WP3 checks these delivered files byte for byte.
+/wp1/winequality-*.csv -text
+/wp3/tables/*.csv -text
+/wp3/key_results.json -text
+*.pdf binary

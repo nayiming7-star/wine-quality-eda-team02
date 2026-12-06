@@ -2,9 +2,17 @@
 
 This repository contains the team's exploratory analysis of physicochemical measurements and sensory quality scores in the UCI Wine Quality dataset. The project describes patterns and associations. It does not build a prediction or classification model and does not make causal claims.
 
-## Presentation
+## Team 02 deliverables
 
-The integrated 12-slide presentation is in [`presentation/team02_final_presentation.pptx`](presentation/team02_final_presentation.pptx). Its editable source and chart assets are in `presentation/`. The deck synthesizes WP1–WP4 and includes a two-minute code demonstration plan.
+| Deliverable | File |
+| --- | --- |
+| Classroom presentation | [Team02_Classroom_Presentation.pptx](https://github.com/nayiming7-star/wine-quality-eda-team02/releases/download/team02-deliverables/Team02_Classroom_Presentation.pptx) |
+| Two-minute live demo | [Demo guide](presentation/DEMO.md) and [runnable entry point](presentation/demo.py) |
+| Course code archive | [Team02_Code_Submission.zip](https://github.com/nayiming7-star/wine-quality-eda-team02/releases/download/team02-deliverables/Team02_Code_Submission.zip) |
+| Integrated report draft | [Editable Word draft](https://github.com/nayiming7-star/wine-quality-eda-team02/blob/final-presentation/reports/Team02_Final_Report_DRAFT.docx), [PDF draft](https://github.com/nayiming7-star/wine-quality-eda-team02/blob/final-presentation/reports/Team02_Final_Report_DRAFT.pdf), and [Markdown source](https://github.com/nayiming7-star/wine-quality-eda-team02/blob/final-presentation/reports/final_report.md) |
+
+The classroom deck synthesizes WP1–WP4 across 12 slides. Team lead 那益铭
+coordinates the opening, conclusion, live code demo, README, and report assembly.
 
 ## Repository structure
 
@@ -24,13 +32,15 @@ Each work package preserves its own inputs and commands. Read the package README
 - WP4's primary report uses 1,599 raw red wines and includes a deduplicated robustness check.
 - WP2 presents white wines as a separate descriptive reference. No red–white hypothesis tests are pooled into its primary analysis.
 - The supplied cleaned file contains 5,320 records across red and white wines. The origin of its `outlier_count` metadata is not fully documented.
-- The original WP1 demonstration file covers four built-in rows. The new `wp1/clean_wine.py` runs the full UCI cleaning workflow and reproduces the 5,320-row analysis file on the 13 source columns. It also creates eight documented derived fields. The old `outlier_count` field has no documented generation rule, so the pipeline does not recreate or use it.
+- The original WP1 demonstration file covers four built-in rows. The integrated `wp1/clean_wine.py` runs the UCI cleaning workflow and reproduces the 5,320-row analysis file on the 13 source columns. It also creates five documented derived fields. The old `outlier_count` field has no documented generation rule.
 
 Always state the work package and sample size when presenting a statistic. WP2/WP3 and WP4 use different sample scopes.
 
 ## Reproduce the work packages
 
 Run commands from the repository root. Python 3.12 is the shared recommended environment. Install each package's listed dependencies before running it.
+
+For the course ZIP, download the [official UCI Wine Quality archive](https://archive.ics.uci.edu/static/public/186/wine+quality.zip) and place the unmodified `winequality-red.csv` and `winequality-white.csv` in `wp1/` before running WP1, WP3, or WP4. The WP2 demo uses the included cleaned input.
 
 ### WP1
 
@@ -42,7 +52,7 @@ python wp1/clean_wine.py --raw-dir wp1 --output-dir wp1/processed
 python -m unittest discover -s wp1 -p "test_clean_wine.py" -v
 ```
 
-The pipeline deduplicates on the 11 physicochemical measurements, keeps the first source record, retains outliers, and records an audit. The committed red and white UCI files allow the workflow to run without an additional download.
+The pipeline deduplicates on the 11 physicochemical measurements, keeps the first source record, retains outliers, and records an audit.
 
 ### WP2
 
@@ -77,11 +87,11 @@ python -m pytest tests -q
 Pop-Location
 ```
 
-WP4's `src/clean.py` remains a work-package stand-in. The new official team entry point is `wp1/clean_wine.py`.
+WP4 uses its package loader to reproduce the raw-sample analysis and its deduplicated robustness check. The integrated cleaning entry point is `wp1/clean_wine.py`.
 
 ## Two-minute demo
 
-Follow [`presentation/DEMO.md`](presentation/DEMO.md). The recommended live path runs the WP2 verification tests, opens the Cohen's d interval figure and checks one row in the effect table. Prepare dependencies and run the analysis once before the presentation.
+Follow [`presentation/DEMO.md`](presentation/DEMO.md). From the repository root, run `python -m presentation.demo` after installing WP2 dependencies. The demo recomputes one effect from the cleaned CSV and checks it against the saved result.
 
 ## Team roles and contributions
 
@@ -89,7 +99,7 @@ The approved project proposal assigns 20% to each of five members: Jing Chenzhe 
 
 ## AI-use declaration
 
-AI tools assisted with repository setup and parts of the WP1 production pipeline, WP2–WP4 code, tests, plots, report text and presentation materials, as described in the package declarations. WP1's author states that the duplicate rule and sample script were written by the author, while AI assisted with Excel input/output. The new end-to-end cleaning code and tests were drafted with Codex from the team's supplied rules and official UCI data. Team members must review these statements and update them to reflect their actual work before submission.
+AI tools assisted with repository setup and parts of the WP1 production pipeline, WP2–WP4 code, tests, plots, report text and presentation materials, as described in the package declarations. WP1's author states that the duplicate rule and sample script were written by the author, while AI assisted with Excel input/output. Codex drafted the integrated cleaning code and tests from the team's rules and official UCI data and wrote the live demo entry point using the WP2 analysis functions. Team members must review these statements and update them to reflect their actual work before submission.
 
 ## Sources
 
@@ -98,7 +108,7 @@ Wine Quality dataset, UCI Machine Learning Repository, dataset ID 186: <https://
 ## Course deliverables
 
 - Presentation: 10 December 2026, 10-minute English presentation, 2-minute code demo and 3-minute Q&A. The plan gives each of five members about two minutes to present their work package.
-- Code archive: 14 December 2026 at 23:59. Include code, generated outputs, tests and reproduction instructions. Exclude original UCI raw CSV files from the course archive as stated in the course materials.
+- Code archive due 14 December 2026 at 23:59. The compact course ZIP includes code, generated analysis outputs, tests and instructions. Download the original UCI CSVs separately for workflows that need them.
 - Final report: 15 December 2026 at 23:59. Use the required course template and verify figures, references, contribution shares and AI-use disclosure.
 
-The integrated draft is in `reports/`. Its planned 20% shares follow the approved proposal and need a final check against actual contributions. The current report is not confirmed to match the required course template. Original source files remain in the private GitHub repository for reproducibility and should be omitted from the course code archive.
+The integrated report still needs the official iSpace template and confirmation of actual contribution shares and AI-use statements.
