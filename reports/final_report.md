@@ -101,7 +101,7 @@ The course report requires contribution percentages totaling 100%. The materials
 
 The team used AI tools at different stages. WP1's original author reports that the duplicate criterion and four-row demonstration were written by the author, with AI assistance for spreadsheet input/output. The integrated UCI cleaning pipeline and its regression tests were drafted with Codex from the team's documented rules, derived-field definitions, and official UCI source data. The WP2 package states that AI generated its analysis code, tests, figures, report draft, and slide content. WP3's package identifies AI assistance in its analysis and documentation workflow. WP4's author identifies DeepSeek assistance in code scaffolding, visualization, report and slide drafts, and documentation, while claiming the chemistry questions, interpretations, and verification as author work.
 
-The integrated presentation, report integration, and README were prepared with Codex using the work-package materials. Team members must review this declaration, correct it to reflect the actual division of work, and retain only statements they can verify.
+Codex helped Yi-Ming Na (WP5) prepare the README, live demo code and guide, and report draft, and validate, package, and upload the deliverables. The demo uses WP2 functions to recompute the effect size from the team's cleaned data.
 
 ## References
 

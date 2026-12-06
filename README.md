@@ -99,7 +99,11 @@ The approved project proposal assigns 20% to each of five members: Jing Chenzhe 
 
 ## AI-use declaration
 
-AI tools assisted with repository setup and parts of the WP1 production pipeline, WP2–WP4 code, tests, plots, report text and presentation materials, as described in the package declarations. WP1's author states that the duplicate rule and sample script were written by the author, while AI assisted with Excel input/output. Codex drafted the integrated cleaning code and tests from the team's rules and official UCI data and wrote the live demo entry point using the WP2 analysis functions. Team members must review these statements and update them to reflect their actual work before submission.
+AI use in WP1–WP4 is described in the work-package declarations. WP1's author states that the duplicate rule and sample script were written by the author, with AI assistance for Excel input/output. Codex drafted the integrated cleaning code and tests from the team's rules and official UCI data.
+
+**WP5 那益铭（队长整合）**：Codex 协助编写团队 README、现场 demo 代码和操作指南，整合综合报告草稿，并验证、打包和上传提交材料。现场 demo 调用 WP2 的分析函数，从团队清洗后的数据重算效应量。
+
+Team members must review these statements and update them to reflect their actual work before submission.
 
 ## Sources
 
