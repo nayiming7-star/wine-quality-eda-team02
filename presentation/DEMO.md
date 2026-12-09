@@ -1,5 +1,9 @@
 # Two-minute live code demo
 
+Start from slide 14 of the final classroom deck. The alcohol effect-size figure appears on slide 7.
+
+The [recorded demo](Team02_Demo_Denoised.mp4) lasts approximately 86 seconds. Its [English subtitle file](Team02_Demo_Denoised.srt) matches the video's embedded subtitles. The narration is 那益铭's own recording with noise reduction. The obsolete phrase “from slide five” was removed after the classroom deck's slide order changed. Code and terminal scenes are prepared visuals based on the actual source and verified output.
+
 Presenter: 那益铭. Run from the repository root with Python 3.12. Install the
 dependencies before class and run both commands once on the demo laptop.
 

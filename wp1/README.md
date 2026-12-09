@@ -16,6 +16,7 @@ The run used to prepare this package produced 1,359 red wines and 3,961 white wi
 
 ## Original handoff files
 
+- [清洗部分_PPT3_EN.pptx](清洗部分_PPT3_EN.pptx) is 景琛哲's original three-slide presentation. The integrated classroom deck follows its rule, process and result structure and uses the verified audit counts from the reproducible pipeline.
 - `jing-简单清洗(2).py` is 景琛哲's original four-row duplicate-handling demonstration.
 - `AI使用说明_中英.md` preserves the author's original declaration. Update it together with the team declaration to reflect the later Codex-assisted production pipeline accurately.
 - `cleaned_wine.csv` is the frozen 5,320-row team file. Its `outlier_count` column has no supplied calculation rule. The reproducible workflow does not use or regenerate that field.

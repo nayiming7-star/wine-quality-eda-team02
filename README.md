@@ -7,11 +7,14 @@ This repository contains the team's exploratory analysis of physicochemical meas
 | Deliverable | File |
 | --- | --- |
 | Classroom presentation | [Team02_Classroom_Presentation.pptx](https://github.com/nayiming7-star/wine-quality-eda-team02/releases/download/team02-deliverables/Team02_Classroom_Presentation.pptx) |
+| Complete presentation script | [Team02_Final_Presentation_Script.docx](presentation/Team02_Final_Presentation_Script.docx) |
+| Recorded demo with denoised original narration | [MP4 video](presentation/Team02_Demo_Denoised.mp4) and [English subtitles](presentation/Team02_Demo_Denoised.srt) |
+| Presentation, script and demo bundle | [Team02_Presentation_Package.zip](https://github.com/nayiming7-star/wine-quality-eda-team02/releases/download/team02-deliverables/Team02_Presentation_Package.zip) |
 | Two-minute live demo | [Demo guide](presentation/DEMO.md) and [runnable entry point](presentation/demo.py) |
 | Course code archive | [Team02_Code_Submission.zip](https://github.com/nayiming7-star/wine-quality-eda-team02/releases/download/team02-deliverables/Team02_Code_Submission.zip) |
 | Integrated report draft | [Editable Word draft](https://github.com/nayiming7-star/wine-quality-eda-team02/blob/final-presentation/reports/Team02_Final_Report_DRAFT.docx), [PDF draft](https://github.com/nayiming7-star/wine-quality-eda-team02/blob/final-presentation/reports/Team02_Final_Report_DRAFT.pdf), and [Markdown source](https://github.com/nayiming7-star/wine-quality-eda-team02/blob/final-presentation/reports/final_report.md) |
 
-The classroom deck synthesizes WP1–WP4 across 12 slides. Team lead 那益铭
+The classroom deck synthesizes WP1–WP4 across 14 slides. WP1 occupies slides 3–5 and covers the 11-measurement duplicate rule, the four-record validation and full-data workflow, and the red/white cleaning audit. Implementation is explained with editable diagrams and tables, following the course requirement to show program code in the demo. Team lead 那益铭
 coordinates the opening, conclusion, live code demo, README, and report assembly.
 
 ## Repository structure
@@ -22,7 +25,7 @@ coordinates the opening, conclusion, live code demo, README, and report assembly
 | `wp2/` | Red-wine score tiers, distributions, effects, report, figures and reproducibility tests |
 | `wp3/` | Correlation and fixed 11.5% alcohol comparison, raw UCI red wine data and verification workflow |
 | `wp4/` | Acidity, SO₂ and density analyses, report materials, figures and verification workflow |
-| `presentation/` | Integrated PPT, deck builder, figures used by the deck and demo instructions |
+| `presentation/` | Final classroom PPT, complete script, recorded demo, subtitles, live-demo entry point, figures and instructions |
 
 Each work package preserves its own inputs and commands. Read the package README before running an analysis.
 
@@ -101,7 +104,7 @@ The approved project proposal assigns 20% to each of five members: Jing Chenzhe 
 
 AI use in WP1–WP4 is described in the work-package declarations. WP1's author states that the duplicate rule and sample script were written by the author, with AI assistance for Excel input/output. Codex drafted the integrated cleaning code and tests from the team's rules and official UCI data.
 
-**WP5 那益铭（队长整合）**：Codex 协助编写团队 README、现场 demo 代码和操作指南，整合综合报告草稿，并验证、打包和上传提交材料。现场 demo 调用 WP2 的分析函数，从团队清洗后的数据重算效应量。
+Codex assisted 那益铭 with the team README, live-demo code and guide, integrated report draft, slide integration and formatting, script editing and transitions, and verification, packaging and GitHub updates. The live demo calls WP2's analysis functions to recompute an effect from the team's cleaned data. The recorded demo uses 那益铭's own voice. Codex assembled the code/result/figure scenes, synchronized English subtitles and reduced recording noise. An obsolete spoken slide reference was removed when WP1 expanded to three slides.
 
 Team members must review these statements and update them to reflect their actual work before submission.
 
